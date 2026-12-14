@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f5f3ff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f0d1a" media="(prefers-color-scheme: dark)" />
+  <title>Hello, World</title>
+  <style>
+    :root {
+      --bg: #f5f3ff;
+      --surface: #ffffff;
+      --text: #1e1b2e;
+      --muted: #6b6685;
+      --accent: #7c5cff;
+      --accent-2: #22c1c3;
+      --ring: #5b3cf0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f0d1a;
+        --surface: #181629;
+        --text: #f1efff;
+        --muted: #9d98b8;
+        --accent: #9b84ff;
+        --accent-2: #3fe0e2;
+        --ring: #b7a6ff;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100dvh;
+      padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 48px 32px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(60, 40, 140, 0.12);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: clamp(2.5rem, 8vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    p.lead {
+      margin-top: 16px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    button {
+      margin-top: 36px;
+      min-height: 48px;
+      padding: 0 28px;
+      font: inherit;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    button:hover { filter: brightness(1.08); }
+    button:active { transform: scale(0.97); }
+    button:focus-visible {
+      outline: 3px solid var(--ring);
+      outline-offset: 3px;
+    }
+    #greeting {
+      margin-top: 24px;
+      min-height: 1.5em;
+      font-size: 1rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">Hello World</span>
+    <h1>Hello, World!</h1>
+    <p class="lead">Your first web app is up and running. Tap the button to say hello.</p>
+    <button id="hello-btn" type="button">Say hello</button>
+    <p id="greeting" aria-live="polite"></p>
+  </main>
+  <script>
+    const greetings = [
+      "Hello there, world!",
+      "Hola, mundo!",
+      "Bonjour, le monde!",
+      "Hallo, Welt!",
+      "Ciao, mondo!",
+      "Hej, världen!"
+    ];
+    let index = 0;
+    const btn = document.getElementById("hello-btn");
+    const greeting = document.getElementById("greeting");
+    btn.addEventListener("click", () => {
+      greeting.textContent = greetings[index];
+      index = (index + 1) % greetings.length;
+    });
+  </script>
+</body>
+</html>
